@@ -88,4 +88,6 @@ python scripts/render_video.py --html your_stage.html --timeline ./build/timelin
 
 ## License
 
-[MIT License](./LICENSE)
+本项目采用 **[非商用许可协议（Non-Commercial License v1.0）](./LICENSE)**：
+- **允许**：个人学习、研究与自用（包括用本规范与脚本制作自己的视频）；
+- **禁止**：未经作者书面授权，禁止将本 Skill、规范文档、交互页面或脚本（原样、修改或打包后）作为付费产品、付费课程附带品或商业服务对外销售与收费分发。商业授权请联系作者 `@caidaxing`。

@@ -1,21 +1,66 @@
-MIT License
+DaoYan Non-Commercial License v1.0（非商用许可协议）
 
-Copyright (c) 2026 caidaxing
+Copyright (c) 2026 caidaxing. All rights reserved.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+================================================================================
+中文条款（与下方英文条款具有同等效力）
+================================================================================
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+本协议适用于本仓库中的全部内容（包括但不限于 SKILL.md、参考规范文档、提示词模板、
+脚本代码、交互演示页面及示例文件，统称“本软件”）。
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. 允许的使用范围（个人自用与非商业用途）
+   在保留上述版权声明与本许可协议的前提下，特此免费授予任何个人获得本软件副本的
+   权利，可用于：
+   - 个人学习、研究与技术交流；
+   - 个人或团队内部自用（例如使用本规范与脚本辅助制作自己的视频内容）；
+   - 非商业性质的修改、二次开发与分享（须保留原作者署名与本非商用许可条款）。
+
+2. 禁止商业销售与商业化分发（核心限制）
+   未经版权人（caidaxing）事先书面授权，严禁任何个人、机构或组织从事以下行为：
+   - 将本软件（无论原样、修改后、汉化/翻译后，或与其他资料打包后）作为付费产品、
+     付费 Skill、付费模板、付费课程附带商品等形式对外销售或变相收费；
+   - 将本软件封装为收费的商业 SaaS 服务、商业 API、商业插件或代理服务对外提供；
+   - 将本软件用于商业培训教材售卖、企业级商业转售或有偿再分发。
+
+   如需商业授权，请联系仓库作者（GitHub: @caidaxing）获取书面许可。
+
+3. 免责声明
+   本软件按“现状”（AS IS）提供，不附带任何明示或暗示的担保（包括但不限于适销性、
+   特定用途适用性及不侵权担保）。在任何情况下，作者或版权持有人均不对因使用或无法
+   使用本软件而产生的任何索赔、损害或其他责任负责。
+
+================================================================================
+English Terms
+================================================================================
+
+This license governs the use of all materials in this repository, including but
+not limited to SKILL.md, reference guides, prompts, scripts, interactive demos,
+and examples (collectively, the "Software").
+
+1. Permitted Use (Personal & Non-Commercial)
+   Subject to retaining the above copyright notice and this license text,
+   permission is hereby granted, free of charge, to any individual to use, copy,
+   modify, and share the Software solely for:
+   - Personal learning, research, and self-use (including using the workflow and
+     scripts to produce your own videos);
+   - Non-commercial modification and redistribution under these same terms.
+
+2. Prohibited Commercial Use & Resale
+   Without prior written permission from the copyright holder (caidaxing), you
+   may NOT:
+   - Sell, resell, license, rent, or distribute the Software (in original,
+     modified, or bundled form) as a paid product, paid Skill, paid template,
+     or paid course bundle;
+   - Package or operate the Software as a commercial SaaS, paid API, paid
+     plugin, or commercial agency offering.
+
+   For commercial licensing inquiries, please contact @caidaxing on GitHub.
+
+3. Disclaimer of Warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+   LIABILITY ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE
+   OR OTHER DEALINGS IN THE SOFTWARE.
