@@ -1,0 +1,813 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DaoYan Finance Video Lab · 金融视频视觉与动效对照实验室</title>
+<style>
+  :root {
+    --bg: #0A0D11;
+    --ink: #F4F2ED;
+    --ink-soft: #C6CED6;
+    --muted: #828D9A;
+    --line: rgba(255, 255, 255, 0.14);
+    --line-soft: rgba(255, 255, 255, 0.07);
+    --accent: #FF926C;
+    --accent-hot: #FF6B52;
+    --serif: "Noto Serif SC", "Songti SC", Georgia, serif;
+    --sans: "Noto Sans SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+    --mono: "Consolas", "SFMono-Regular", Georgia, monospace;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    min-height: 100vh;
+    background: radial-gradient(ellipse 80% 55% at 38% -12%, rgba(36, 48, 62, 0.92), transparent 65%), var(--bg);
+    color: var(--ink);
+    font: 16px/1.6 var(--sans);
+    color-scheme: dark;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    width: min(92vw, 1180px);
+    margin: 0 auto;
+    padding: 36px 0 48px;
+  }
+
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 18px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-size: 16px;
+  }
+
+  .brand i {
+    display: block;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(255, 146, 108, 0.85);
+  }
+
+  nav {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.18s, border-color 0.18s, background 0.18s;
+  }
+
+  nav button {
+    color: var(--muted);
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    font-weight: 500;
+  }
+
+  nav button:hover { color: var(--ink); }
+
+  nav button[aria-pressed="true"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  section { padding-top: 32px; }
+  [hidden] { display: none !important; }
+
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  h1 {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3vw, 40px);
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: 0.01em;
+  }
+
+  .lead {
+    margin-top: 10px;
+    color: var(--ink-soft);
+    max-width: 780px;
+    font-size: 15px;
+  }
+
+  .pill-bar {
+    margin-top: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .toggle-btn {
+    padding: 8px 16px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    color: var(--ink-soft);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .toggle-btn:hover { border-color: rgba(255, 255, 255, 0.35); color: var(--ink); }
+
+  .toggle-btn[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(255, 146, 108, 0.09);
+  }
+
+  .primary-btn {
+    padding: 8px 18px;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #11151A;
+    font-weight: 700;
+    font-size: 14px;
+    min-width: 92px;
+  }
+
+  .primary-btn:hover { background: #FFAB8D; }
+
+  /* ===== TAB 1: SCALE & MOTION BLUR ===== */
+  .canvas-panel {
+    margin-top: 22px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 18px 0 12px;
+  }
+
+  #scale-canvas {
+    display: block;
+    width: 100%;
+    height: 360px;
+  }
+
+  .ctrl-row {
+    margin-top: 18px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .ctrl-row input[type="range"] {
+    flex: 1;
+    min-width: 180px;
+    accent-color: var(--accent);
+  }
+
+  .ctrl-meta {
+    margin-top: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .ctrl-meta label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  select {
+    font: inherit;
+    background: #141920;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 4px 10px;
+  }
+
+  .hint-line {
+    margin-top: 14px;
+    font-size: 14px;
+    color: var(--ink-soft);
+  }
+
+  .hint-line b { color: var(--accent); font-weight: 600; }
+
+  /* ===== TAB 2: DE-BOXING HIERARCHY ===== */
+  .stage-demo {
+    margin-top: 24px;
+    border-radius: 10px;
+    padding: 36px 40px 28px;
+    border: 1px solid var(--line);
+    background: radial-gradient(ellipse at 25% 25%, rgba(34, 46, 60, 0.72), transparent 64%), #0B0F14;
+    transition: background 0.25s, color 0.25s;
+  }
+
+  .demo-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+
+  .demo-rows {
+    margin-top: 18px;
+  }
+
+  .demo-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 90px 1fr 220px;
+    align-items: center;
+    gap: 16px;
+    padding: 20px 0 20px 20px;
+    border-bottom: 1px solid var(--line-soft);
+    transition: opacity 0.25s, background 0.25s, border-color 0.25s;
+  }
+
+  .demo-row .bar {
+    position: absolute;
+    left: 0;
+    top: 14px;
+    bottom: 14px;
+    width: 3px;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(255, 146, 108, 0.85);
+    opacity: 0;
+  }
+
+  .demo-row .num {
+    font-family: var(--mono);
+    font-size: 36px;
+    font-weight: 600;
+  }
+
+  .demo-row .title {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  .demo-row .desc {
+    font-size: 14px;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  .demo-row .right {
+    text-align: right;
+    font-size: 15px;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* Clean obsidian single-focus state */
+  .stage-demo.clean .demo-row.dim { opacity: 0.24; }
+  .stage-demo.clean .demo-row.hot .bar { opacity: 1; }
+  .stage-demo.clean .demo-row.hot .num { color: var(--accent); }
+
+  .demo-sub {
+    margin-top: 28px;
+    text-align: center;
+    font-size: 17px;
+    color: rgba(244, 242, 237, 0.92);
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Cluttered PPT card-itis state */
+  .stage-demo.ppt {
+    background: #F4F4F4;
+    color: #161616;
+    border-color: #D2D2D2;
+  }
+
+  .stage-demo.ppt .demo-head {
+    color: #555;
+    border-bottom-color: #D6D6D6;
+  }
+
+  .stage-demo.ppt .demo-rows {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .stage-demo.ppt .demo-row {
+    grid-template-columns: 64px 1fr;
+    padding: 16px 18px;
+    background: #FFFFFF;
+    border: 2px solid #D93025;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(217, 48, 37, 0.12);
+    opacity: 1 !important;
+  }
+
+  .stage-demo.ppt .demo-row .bar { display: none; }
+  .stage-demo.ppt .demo-row .num { color: #D93025; font-size: 30px; }
+  .stage-demo.ppt .demo-row .desc { color: #555; }
+  .stage-demo.ppt .demo-row .right {
+    grid-column: 1 / -1;
+    text-align: left;
+    color: #D93025;
+    padding-top: 6px;
+    border-top: 1px dashed #E0E0E0;
+  }
+
+  .stage-demo.ppt .demo-sub {
+    display: inline-block;
+    margin: 22px auto 0;
+    background: #141414;
+    color: #FFF;
+    padding: 10px 22px;
+    border-radius: 8px;
+    text-shadow: none;
+  }
+
+  .demo-sub-wrap { text-align: center; }
+
+  /* ===== TAB 3: EVIDENCE VS ODOMETER ===== */
+  .dual-grid {
+    margin-top: 24px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    border-top: 1px solid var(--line);
+    padding-top: 26px;
+  }
+
+  .dual-col {
+    padding-left: 20px;
+    border-left: 2px solid var(--line);
+  }
+
+  .dual-col.hot { border-left-color: var(--accent); }
+
+  .dual-col h2 {
+    font-family: var(--serif);
+    font-size: 22px;
+    margin-top: 6px;
+  }
+
+  .dual-col p {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .ev-val {
+    margin-top: 26px;
+    font-family: var(--serif);
+    font-size: 68px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1.05;
+  }
+
+  .ev-sub {
+    margin-top: 10px;
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--ink-soft);
+  }
+
+  #odo-canvas {
+    display: block;
+    width: 100%;
+    height: 190px;
+    margin-top: 16px;
+  }
+
+  @media (max-width: 780px) {
+    .dual-grid { grid-template-columns: 1fr; }
+    .demo-row { grid-template-columns: 64px 1fr; }
+    .demo-row .right { grid-column: 1 / -1; text-align: left; }
+    .stage-demo.ppt .demo-rows { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><i></i><span>DaoYan Finance Video Lab · 金融视频导演交互实验室</span></div>
+    <nav>
+      <button data-tab="scale" aria-pressed="true">01 尺幅诚实与快门模糊</button>
+      <button data-tab="hierarchy" aria-pressed="false">02 去盒化与单焦点</button>
+      <button data-tab="digits" aria-pressed="false">03 证据直出 vs 数字轮</button>
+    </nav>
+  </header>
+
+  <!-- ===== TAB 1: SCALE & MOTION BLUR ===== -->
+  <section id="tab-scale">
+    <div class="eyebrow">RULE 01 · HONEST SCALE &amp; 180° SHUTTER MOTION BLUR</div>
+    <h1>同样差了 80 多倍，为什么一归一化就全毁了？</h1>
+    <p class="lead">同一只样本基金、同一净值日测出三组夏普比率（−0.43 / −1.99 / −35.75）。切换「错误归一化」与「统一精密刻度尺」，并用逐帧滑块观察高速运动时的 180° 快门多采样拖影。</p>
+
+    <div class="pill-bar">
+      <button class="toggle-btn" id="mode-honest" aria-pressed="true">统一刻度尺（尺幅诚实 · 推荐）</button>
+      <button class="toggle-btn" id="mode-fake" aria-pressed="false">各自归一化（常见错误）</button>
+    </div>
+
+    <div class="canvas-panel">
+      <canvas id="scale-canvas"></canvas>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="primary-btn" id="btn-play">播放</button>
+      <input type="range" id="frame-range" min="0" max="36" value="16">
+      <span id="frame-readout" style="font-family:var(--mono);font-size:14px;min-width:118px;text-align:right;">16 / 36 · 0.53s</span>
+    </div>
+
+    <div class="ctrl-meta">
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <label>快门角度
+          <select id="shutter-sel">
+            <option value="0">关闭（跳格感）</option>
+            <option value="90">90°</option>
+            <option value="180" selected>180°（电影标准）</option>
+            <option value="270">270°</option>
+          </select>
+        </label>
+        <label>回放速度
+          <select id="rate-sel">
+            <option value="1" selected>原速 30fps</option>
+            <option value="0.5">半速 0.5×</option>
+            <option value="0.25">慢放 0.25×</option>
+          </select>
+        </label>
+      </div>
+      <span>快捷键：空格 播放/暂停 · ← → 逐帧步进</span>
+    </div>
+
+    <p class="hint-line" id="scale-hint"></p>
+  </section>
+
+  <!-- ===== TAB 2: DE-BOXING & SINGLE FOCUS ===== -->
+  <section id="tab-hierarchy" hidden>
+    <div class="eyebrow">RULE 02 · DE-BOXING &amp; SINGLE FOCUS</div>
+    <h1>为什么去掉圆角方框和黑胶囊字幕，高级感立刻出来？</h1>
+    <p class="lead">完全相同的四组金融流派数据，一键切换「PPT 多卡片风」与「暗场去盒化单焦点」。记住核心原则：能靠留白和 1px 细线分清的地方，不要画框；同一秒只照亮一个焦点。</p>
+
+    <div class="pill-bar">
+      <button class="toggle-btn" id="style-ppt" aria-pressed="false">PPT 多白卡片风（处处强调）</button>
+      <button class="toggle-btn" id="style-clean" aria-pressed="true">暗场去盒化单焦点（推荐）</button>
+      <button class="toggle-btn" id="btn-cycle-focus">切换当前口播焦点 →</button>
+    </div>
+
+    <div class="stage-demo clean" id="demo-box">
+      <div class="demo-head">
+        <span>02 · 机构全景拆解</span>
+        <span>DATA AS OF 2026-12-14</span>
+      </div>
+      <div class="demo-rows" id="demo-rows">
+        <div class="demo-row hot" data-idx="0">
+          <div class="bar"></div>
+          <div class="num">08</div>
+          <div><div class="title">数据终端</div><div class="desc">卖加工接口与指标口径</div></div>
+          <div class="right">比口径细不细、留痕全不全</div>
+        </div>
+        <div class="demo-row dim" data-idx="1">
+          <div class="bar"></div>
+          <div class="num">05</div>
+          <div><div class="title">行情资讯</div><div class="desc">卖实时行情与公共信息</div></div>
+          <div class="right">比实时性与免费入口</div>
+        </div>
+        <div class="demo-row dim" data-idx="2">
+          <div class="bar"></div>
+          <div class="num">04</div>
+          <div><div class="title">公募直营</div><div class="desc">卖官方货架可信度</div></div>
+          <div class="right">比陪伴场景与内容可溯源</div>
+        </div>
+        <div class="demo-row dim" data-idx="3">
+          <div class="bar"></div>
+          <div class="num">04</div>
+          <div><div class="title">财富投顾</div><div class="desc">卖账户诊断与长期陪伴</div></div>
+          <div class="right">比能不能碰真实账户</div>
+        </div>
+      </div>
+      <div class="demo-sub-wrap">
+        <div class="demo-sub">数据终端 8 家卖口径 · 资讯 5 家卖实时 · 公募 4 家卖可信 · 投顾 4 家卖陪伴</div>
+      </div>
+    </div>
+    <p class="hint-line" id="hier-hint"><b>暗场去盒化</b>：靠 1px 细线与 24% 暗场退隐建立主次，观众第一眼毫不犹豫落到当前口播焦点上。</p>
+  </section>
+
+  <!-- ===== TAB 3: EVIDENCE VS ODOMETER ===== -->
+  <section id="tab-digits" hidden>
+    <div class="eyebrow">RULE 03 · EVIDENCE NUMBERS VS ODOMETER WHEELS</div>
+    <h1>金融视频里，哪些数字该直接定格，哪些该滚动？</h1>
+    <p class="lead">实测证据（收益率、夏普、回撤、基金代码）必须直接清晰定格，保证负号与小数点一眼核对；只有需要表达“体量累积”或“额度消耗速度差”时，才用加油机式等宽数字轮。</p>
+
+    <div class="pill-bar">
+      <button class="primary-btn" id="btn-run-odo">运行 30× 消耗竞赛</button>
+    </div>
+
+    <div class="dual-grid">
+      <div class="dual-col">
+        <div class="eyebrow">DIRECT EVIDENCE · 直接锐利定格</div>
+        <h2>实测指标不做花哨翻滚</h2>
+        <p>基金代码、负号、小数点属于核对证据，严禁滚动模糊导致误读。</p>
+        <div class="ev-val">−35.75</div>
+        <div class="ev-sub">BENCHMARK · NAV 2026-12-11 · SHARPE 1Y</div>
+      </div>
+
+      <div class="dual-col hot">
+        <div class="eyebrow">CONSUMPTION · 加油机数字轮 + 双轨竞速</div>
+        <h2>10,000 积分 · 1 分/次 vs 30 分/次</h2>
+        <p>感受额度消耗速度差：等宽数字实时倒扣，单位与小数点纹丝不动。</p>
+        <canvas id="odo-canvas"></canvas>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeIO = t => { t = clamp(t); return t * t * (3 - 2 * t); };
+
+// Tab switching
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.onclick = () => {
+    const target = btn.dataset.tab;
+    document.querySelectorAll('nav button').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    ['scale', 'hierarchy', 'digits'].forEach(k => {
+      $('tab-' + k).hidden = k !== target;
+    });
+    if (target === 'scale') drawScale();
+    if (target === 'digits') drawOdo(odoProg);
+  };
+});
+
+// ===== TAB 1: SCALE & 180° SHUTTER BLUR =====
+const scaleCanvas = $('scale-canvas');
+const sctx = scaleCanvas.getContext('2d');
+const MAX_F = 36, FPS = 30;
+let curF = 16, honestMode = true, playing = false, rafId = 0, startMs = 0;
+
+const puckCache = new Map();
+function getPuck(r, accent) {
+  const k = `${r}_${accent}`;
+  if (puckCache.has(k)) return puckCache.get(k);
+  const c = document.createElement('canvas');
+  c.width = c.height = r * 2 + 6;
+  const g = c.getContext('2d');
+  g.translate(r + 3, r + 3); g.scale(r, r);
+  const gr = g.createLinearGradient(-0.6, -0.9, 0.5, 1);
+  if (accent) { gr.addColorStop(0, '#FFD6C4'); gr.addColorStop(0.5, '#FF926C'); gr.addColorStop(1, '#B33E2A'); }
+  else { gr.addColorStop(0, '#FFFDF7'); gr.addColorStop(0.5, '#D4D6CE'); gr.addColorStop(1, '#787E84'); }
+  g.fillStyle = gr; g.beginPath(); g.arc(0, 0, 1, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#151A20'; g.beginPath(); g.arc(0, 0, 0.42, 0, Math.PI * 2); g.fill();
+  g.fillStyle = accent ? '#FF926C' : '#F4F2ED'; g.beginPath(); g.arc(0, 0, 0.2, 0, Math.PI * 2); g.fill();
+  puckCache.set(k, c);
+  return c;
+}
+
+function drawScale() {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(scaleCanvas.clientWidth * dpr);
+  const h = Math.round(scaleCanvas.clientHeight * dpr);
+  if (!w || !h) return;
+  if (scaleCanvas.width !== w || scaleCanvas.height !== h) { scaleCanvas.width = w; scaleCanvas.height = h; }
+  const c = sctx;
+  c.clearRect(0, 0, w, h);
+
+  const padL = 135 * dpr, padR = 115 * dpr, trackW = w - padL - padR;
+  const rows = [
+    { name: '机构 A · 周频', val: '−0.43',  honest: 0.43 / 36,  fake: 0.72, accent: false },
+    { name: '机构 B · 日频', val: '−1.99',  honest: 1.99 / 36,  fake: 0.85, accent: false },
+    { name: '机构 C · 月末', val: '−35.75', honest: 35.75 / 36, fake: 0.99, accent: true  }
+  ];
+
+  const tNorm = curF / MAX_F;
+  const shutter = parseInt($('shutter-sel').value, 10);
+  const exp = (shutter / 360) / MAX_F;
+
+  rows.forEach((r, idx) => {
+    const y = Math.round((68 + idx * 108) * dpr);
+    const targetFrac = honestMode ? r.honest : r.fake;
+
+    // Labels
+    c.font = `600 ${15 * dpr}px "Noto Sans SC", sans-serif`;
+    c.fillStyle = r.accent ? '#FF926C' : '#C6CED6';
+    c.textAlign = 'left'; c.textBaseline = 'middle';
+    c.fillText(r.name, 4 * dpr, y);
+
+    c.font = `700 ${24 * dpr}px "Noto Serif SC", Georgia, serif`;
+    c.fillStyle = r.accent ? '#FF926C' : '#F4F2ED';
+    c.textAlign = 'right';
+    c.fillText(r.val, w - 4 * dpr, y);
+
+    // Precision ruler
+    c.fillStyle = 'rgba(255,255,255,0.20)';
+    c.fillRect(padL, y, trackW, 1.5 * dpr);
+    for (let j = 0; j <= 36; j++) {
+      const tx = padL + (trackW * j) / 36;
+      const th = (j % 9 === 0 ? 11 : j % 3 === 0 ? 6 : 3) * dpr;
+      c.fillStyle = j % 9 === 0 ? 'rgba(255,255,255,0.40)' : 'rgba(255,255,255,0.14)';
+      c.fillRect(Math.round(tx), y - th, 1.2 * dpr, th * 2);
+    }
+
+    const curFrac = easeIO(tNorm) * targetFrac;
+    const endX = padL + curFrac * trackW;
+
+    // Progress beam
+    const g = c.createLinearGradient(padL, y, endX, y);
+    g.addColorStop(0, r.accent ? 'rgba(255,107,82,0.25)' : 'rgba(244,242,237,0.2)');
+    g.addColorStop(1, r.accent ? '#FF926C' : '#F4F2ED');
+    c.strokeStyle = g;
+    c.lineWidth = (r.accent ? 4 : 2.5) * dpr;
+    c.beginPath(); c.moveTo(padL, y); c.lineTo(endX, y); c.stroke();
+
+    // Multi-sample motion blur puck
+    const puck = getPuck(Math.round((r.accent ? 12 : 9) * dpr), r.accent);
+    const half = puck.width / 2;
+    const isMoving = tNorm > 0.01 && tNorm < 0.99 && shutter > 0 && targetFrac > 0.25;
+    const samples = isMoving ? 51 : 1;
+
+    c.save();
+    if (isMoving) { c.globalCompositeOperation = 'lighter'; c.globalAlpha = 1 / samples; }
+    for (let s = 0; s < samples; s++) {
+      const off = samples > 1 ? ((s + 0.5) / samples - 0.5) * exp : 0;
+      const sx = padL + easeIO(clamp(tNorm + off)) * targetFrac * trackW;
+      c.drawImage(puck, sx - half, y - half);
+    }
+    c.restore();
+
+    if (r.accent && tNorm > 0.9) {
+      const hp = (tNorm - 0.9) / 0.1;
+      const rg = c.createRadialGradient(endX, y, 2, endX, y, 60 * dpr);
+      rg.addColorStop(0, `rgba(255,146,108,${0.32 * hp})`);
+      rg.addColorStop(1, 'rgba(255,146,108,0)');
+      c.fillStyle = rg; c.beginPath(); c.arc(endX, y, 60 * dpr, 0, Math.PI * 2); c.fill();
+    }
+  });
+
+  // Scale footer
+  c.font = `500 ${12 * dpr}px Consolas, monospace`;
+  c.fillStyle = '#828D9A'; c.textAlign = 'center';
+  if (honestMode) {
+    [0, 9, 18, 27, 36].forEach(v => c.fillText(v === 0 ? '0' : `−${v}`, padL + (v / 36) * trackW, 336 * dpr));
+  } else {
+    c.fillStyle = '#FF6B52';
+    c.fillText('警告：三条各自归一化后，−0.43 与 −35.75 看起来几乎一样长，80 倍差距被彻底抹平！', padL + trackW / 2, 336 * dpr);
+  }
+
+  $('frame-range').value = curF;
+  $('frame-readout').textContent = `${String(curF).padStart(2,'0')} / ${MAX_F} · ${(curF / FPS).toFixed(2)}s`;
+  $('scale-hint').innerHTML = honestMode
+    ? (curF >= MAX_F ? '<b>落定锐利</b>：三行共享同一比例尺，80 倍落差一眼击穿，停稳瞬间边缘完全清晰。'
+       : '<b>运动中</b>：注意第三行高速段沿水平轨迹自然拉出曝光拖影，减速落定后边缘自动收锐。')
+    : '<b>反面教材</b>：把每家指标各自拉满到相近长度，等于在视觉上对观众撒谎。';
+}
+
+$('mode-honest').onclick = () => {
+  honestMode = true;
+  $('mode-honest').setAttribute('aria-pressed', 'true');
+  $('mode-fake').setAttribute('aria-pressed', 'false');
+  drawScale();
+};
+$('mode-fake').onclick = () => {
+  honestMode = false;
+  $('mode-honest').setAttribute('aria-pressed', 'false');
+  $('mode-fake').setAttribute('aria-pressed', 'true');
+  drawScale();
+};
+$('shutter-sel').onchange = drawScale;
+$('frame-range').oninput = () => { playing = false; $('btn-play').textContent = '播放'; curF = parseInt($('frame-range').value, 10); drawScale(); };
+
+function tickScale(now) {
+  if (!playing) return;
+  const rate = parseFloat($('rate-sel').value);
+  const f = Math.floor(((now - startMs) / 1000) * FPS * rate);
+  if (f >= MAX_F) { curF = MAX_F; playing = false; $('btn-play').textContent = '重播'; drawScale(); return; }
+  if (f !== curF) { curF = f; drawScale(); }
+  rafId = requestAnimationFrame(tickScale);
+}
+$('btn-play').onclick = () => {
+  playing = !playing;
+  if (playing) {
+    if (curF >= MAX_F) curF = 0;
+    const rate = parseFloat($('rate-sel').value);
+    startMs = performance.now() - (curF / (FPS * rate)) * 1000;
+    $('btn-play').textContent = '暂停';
+    rafId = requestAnimationFrame(tickScale);
+  } else {
+    $('btn-play').textContent = '播放';
+    cancelAnimationFrame(rafId);
+  }
+};
+
+// ===== TAB 2: DE-BOXING =====
+let focusIdx = 0;
+function applyFocus() {
+  document.querySelectorAll('#demo-rows .demo-row').forEach((r, i) => {
+    r.classList.toggle('hot', i === focusIdx);
+    r.classList.toggle('dim', i !== focusIdx);
+  });
+}
+$('style-clean').onclick = () => {
+  $('demo-box').className = 'stage-demo clean';
+  $('style-clean').setAttribute('aria-pressed', 'true');
+  $('style-ppt').setAttribute('aria-pressed', 'false');
+  $('hier-hint').innerHTML = '<b>暗场去盒化</b>：靠 1px 细线与 24% 暗场退隐建立主次，观众第一眼毫不犹豫落到当前口播焦点上。';
+};
+$('style-ppt').onclick = () => {
+  $('demo-box').className = 'stage-demo ppt';
+  $('style-clean').setAttribute('aria-pressed', 'false');
+  $('style-ppt').setAttribute('aria-pressed', 'true');
+  $('hier-hint').innerHTML = '<b>PPT 多卡片风</b>：四个红框+黑胶囊字幕同时大喊“看我”，画面廉价嘈杂，视线完全无处落脚。';
+};
+$('btn-cycle-focus').onclick = () => { focusIdx = (focusIdx + 1) % 4; applyFocus(); };
+
+// ===== TAB 3: ODOMETER 30X BURN RACE =====
+const odoCanvas = $('odo-canvas');
+const octx = odoCanvas.getContext('2d');
+let odoProg = 1, odoAnim = false, odoStart = 0;
+
+function drawOdo(p) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const w = Math.round(odoCanvas.clientWidth * dpr);
+  const h = Math.round(odoCanvas.clientHeight * dpr);
+  if (!w || !h) return;
+  if (odoCanvas.width !== w || odoCanvas.height !== h) { odoCanvas.width = w; odoCanvas.height = h; }
+  const c = octx;
+  c.clearRect(0, 0, w, h);
+
+  const ep = easeIO(p);
+  const basic = Math.round(10000 - 333 * ep);
+  const ai = Math.max(0, Math.round(10000 - 10000 * ep));
+
+  const drawBar = (y, label, val, color, doneText) => {
+    c.font = `500 ${14 * dpr}px "Noto Sans SC", sans-serif`;
+    c.fillStyle = color; c.textAlign = 'left';
+    c.fillText(label, 0, y - 16 * dpr);
+    c.font = `700 ${18 * dpr}px Consolas, monospace`;
+    c.textAlign = 'right';
+    c.fillText(val > 0 ? `剩 ${val.toLocaleString()} 分` : doneText, w, y - 16 * dpr);
+    c.fillStyle = 'rgba(255,255,255,0.12)';
+    c.fillRect(0, y, w, 8 * dpr);
+    c.fillStyle = color;
+    c.fillRect(0, y, w * (val / 10000), 8 * dpr);
+  };
+
+  drawBar(48 * dpr, '基础查询 · 1 分 / 次', basic, '#C6CED6', '0');
+  drawBar(128 * dpr, 'AI 高级查询 · 30 分 / 次', ai, '#FF926C', '已耗尽（仅 333 次）');
+
+  c.font = `600 ${14 * dpr}px "Noto Sans SC", sans-serif`;
+  c.fillStyle = '#828D9A'; c.textAlign = 'left';
+  c.fillText('同样 10,000 免费积分，实际可查次数相差 30 倍', 0, 174 * dpr);
+}
+
+function tickOdo(now) {
+  if (!odoAnim) return;
+  odoProg = clamp((now - odoStart) / 2600);
+  drawOdo(odoProg);
+  if (odoProg < 1) requestAnimationFrame(tickOdo);
+  else odoAnim = false;
+}
+$('btn-run-odo').onclick = () => { odoAnim = true; odoStart = performance.now(); requestAnimationFrame(tickOdo); };
+
+window.addEventListener('keydown', e => {
+  if (!$('tab-scale').hidden) {
+    if (e.code === 'Space') { e.preventDefault(); $('btn-play').click(); }
+    if (e.code === 'ArrowRight') { playing = false; curF = Math.min(MAX_F, curF + 1); drawScale(); }
+    if (e.code === 'ArrowLeft') { playing = false; curF = Math.max(0, curF - 1); drawScale(); }
+  }
+});
+window.addEventListener('resize', () => { drawScale(); drawOdo(odoProg); });
+drawScale();
+</script>
+</body>
+</html>

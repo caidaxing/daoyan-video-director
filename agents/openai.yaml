@@ -1,0 +1,4 @@
+interface:
+  display_name: "DaoYan Video Director · 金融视频导演"
+  short_description: "金融深度文章、研报与数据横评转暗场高级感视频的专属导演规范与脚手架"
+  default_prompt: "请按 $daoyan-video-director 规范，先把我这篇金融文章/研报拆出因果主线并写出五幕口播脚本与画面承接方案，等我确认脚本后再配音、抽帧审片并渲染成片。"

@@ -1,0 +1,78 @@
+{
+  "voice": "zh-CN-YunyangNeural",
+  "rate": "+6%",
+  "pitch": "-2Hz",
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "lead_in": 0.35,
+  "segments": [
+    {
+      "id": "act1_a",
+      "scene": 1,
+      "tts": "今年各大金融数据平台都在加速接入AI工作台，基金类工具已经上架了超过二十家。",
+      "subtitle": "金融数据平台加速接入 AI 工作台，基金工具已超 20 家",
+      "pause_after": 0.28,
+      "sfx": [{"type": "tick", "offset": 3.5}]
+    },
+    {
+      "id": "act1_b",
+      "scene": 1,
+      "tts": "但我们拿同一只样本基金、同一净值日实测同一个夏普比率，结果最高和最低，竟然差了八十多倍。",
+      "subtitle": "同一标的、同一净值日实测夏普比率：结果竟差 80+ 倍",
+      "pause_after": 0.45,
+      "drop_bed": true,
+      "sfx": [{"type": "thump", "offset": 4.2, "gain": 0.32}]
+    },
+    {
+      "id": "act2_a",
+      "scene": 2,
+      "tts": "先用插座来理解这件事：标准协议就像国标插孔，数据机构把行情、净值、持仓封成插头，AI工作台负责在墙上留插座位。",
+      "subtitle": "标准协议如同国标插座：机构封接口，AI 平台留插孔",
+      "pause_after": 0.32,
+      "sfx": [
+        {"type": "snap", "offset": 2.4, "gain": 0.08},
+        {"type": "snap", "offset": 3.2, "gain": 0.10},
+        {"type": "snap", "offset": 4.0, "gain": 0.14}
+      ]
+    },
+    {
+      "id": "act3_a",
+      "scene": 3,
+      "tts": "既然看工具数量分不出高下，拿同一只样本基金撞一下口径就知道：周频还是日频、扣不扣无风险利率，全藏在各家数据字典里，接口只吐数字不带公式。",
+      "subtitle": "接口只吐数字不带公式：算法全藏在各家数据字典里",
+      "pause_after": 0.38,
+      "sfx": [{"type": "thump", "offset": 3.8, "gain": 0.30}]
+    },
+    {
+      "id": "act3_b",
+      "scene": 3,
+      "tts": "你拿到哪个数，取决于你接了谁，不取决于这个数对不对。",
+      "subtitle": "你拿到哪个数，取决于你接了谁，不取决于它对不对",
+      "pause_after": 0.55,
+      "drop_bed": true,
+      "sfx": [{"type": "chime", "offset": 0.0}]
+    },
+    {
+      "id": "act4_a",
+      "scene": 4,
+      "tts": "所以换平台的隐性成本根本不在账单上：Key要重配，赠送额度清零，日终和月末口径全部要重新核对一遍，花出去的全是人力。",
+      "subtitle": "重配 Key · 额度清零 · 口径重核：隐性成本全在人力",
+      "pause_after": 0.48,
+      "sfx": [
+        {"type": "tick", "offset": 2.2},
+        {"type": "tick", "offset": 3.6},
+        {"type": "thump", "offset": 5.4, "gain": 0.28}
+      ]
+    },
+    {
+      "id": "act5_a",
+      "scene": 5,
+      "tts": "上架只是入场。评一家金融数据工具值不值钱，看能力深度、口径契约、计量透明与审计留痕这四层体检就够了。",
+      "subtitle": "上架只是入场 · 四层体检：深度 / 口径 / 计量 / 留痕",
+      "pause_after": 1.50,
+      "drop_bed": true,
+      "sfx": [{"type": "chime", "offset": 0.0, "gain": 0.18}]
+    }
+  ]
+}

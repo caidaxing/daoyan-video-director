@@ -1,0 +1,18 @@
+# Build & render outputs
+build/
+qa_frames/
+audio_segments/
+*.mp4
+*.wav
+*.mp3
+*.zip
+_tmp_*
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+.DS_Store
+Thumbs.db
