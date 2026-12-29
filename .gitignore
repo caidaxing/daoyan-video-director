@@ -16,3 +16,11 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# Local environment files, private keys and credentials
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets.json
